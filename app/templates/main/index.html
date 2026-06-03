@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}RecipeBook – Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+  <h1>Find & share recipes</h1>
+  <p>A simple cookbook anyone can contribute to.</p>
+  <a href="{{ url_for('recipes.browse') }}" class="btn">Browse all recipes</a>
+  {% if not current_user.is_authenticated %}
+    <a href="{{ url_for('auth.register') }}" class="btn btn-outline">Get started</a>
+  {% endif %}
+</div>
+
+<section>
+  <h2>Recent recipes</h2>
+  {% if recent %}
+    <div class="card-grid">
+      {% for recipe in recent %}
+        <a href="{{ url_for('recipes.view', recipe_id=recipe.id) }}" class="card">
+          {% if recipe.image_filename %}
+            <img src="{{ url_for('static', filename='uploads/' + recipe.image_filename) }}" alt="{{ recipe.title }}">
+          {% else %}
+            <div class="card-no-img">🍽️</div>
+          {% endif %}
+          <div class="card-body">
+            <h3>{{ recipe.title }}</h3>
+            {% if recipe.description %}<p>{{ recipe.description }}</p>{% endif %}
+            <small>{{ recipe.category }} · by {{ recipe.author.username }}</small>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No recipes yet. <a href="{{ url_for('recipes.create') }}">Add the first one!</a></p>
+  {% endif %}
+</section>
+{% endblock %}

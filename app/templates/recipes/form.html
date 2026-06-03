@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="form-page form-page--wide">
+  <h1>{{ title }}</h1>
+  <form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+
+    <div class="field">
+      {{ form.title.label }} {{ form.title() }}
+      {% for e in form.title.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.description.label }} {{ form.description() }}
+      {% for e in form.description.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.category.label }} {{ form.category() }}
+    </div>
+
+    <div class="field">
+      {{ form.ingredients.label }}
+      <small>One ingredient per line, e.g. "2 cups flour"</small>
+      {{ form.ingredients(rows=7) }}
+      {% for e in form.ingredients.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.instructions.label }}
+      <small>One step per line</small>
+      {{ form.instructions(rows=7) }}
+      {% for e in form.instructions.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        {{ form.prep_time.label }} {{ form.prep_time() }}
+        {% for e in form.prep_time.errors %}<span class="error">{{ e }}</span>{% endfor %}
+      </div>
+      <div class="field">
+        {{ form.cook_time.label }} {{ form.cook_time() }}
+        {% for e in form.cook_time.errors %}<span class="error">{{ e }}</span>{% endfor %}
+      </div>
+      <div class="field">
+        {{ form.servings.label }} {{ form.servings() }}
+        {% for e in form.servings.errors %}<span class="error">{{ e }}</span>{% endfor %}
+      </div>
+    </div>
+
+    <div class="field">
+      {{ form.image.label }}
+      {{ form.image() }}
+      {% if recipe and recipe.image_filename %}
+        <small>Current photo: {{ recipe.image_filename }} (upload a new one to replace it)</small>
+      {% endif %}
+      {% for e in form.image.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+
+    {{ form.submit(class="btn") }}
+    <a href="{{ url_for('main.profile') }}" class="btn btn-outline">Cancel</a>
+  </form>
+</div>
+{% endblock %}

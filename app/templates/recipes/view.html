@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ recipe.title }}{% endblock %}
+
+{% block content %}
+<article class="recipe-page">
+
+  {% if recipe.image_filename %}
+    <img class="recipe-hero" src="{{ url_for('static', filename='uploads/' + recipe.image_filename) }}" alt="{{ recipe.title }}">
+  {% endif %}
+
+  <div class="recipe-header">
+    <h1>{{ recipe.title }}</h1>
+    {% if recipe.description %}<p class="recipe-desc">{{ recipe.description }}</p>{% endif %}
+
+    <div class="recipe-meta">
+      {% if recipe.category %}<span>📂 {{ recipe.category }}</span>{% endif %}
+      {% if recipe.prep_time %}<span>⏱ Prep: {{ recipe.prep_time }} min</span>{% endif %}
+      {% if recipe.cook_time %}<span>🔥 Cook: {{ recipe.cook_time }} min</span>{% endif %}
+      {% if recipe.servings %}<span>🍽️ Serves {{ recipe.servings }}</span>{% endif %}
+      <span>👤 {{ recipe.author.username }}</span>
+    </div>
+
+    {% if current_user.is_authenticated and current_user.id == recipe.user_id %}
+    <div class="recipe-actions">
+      <a href="{{ url_for('recipes.edit', recipe_id=recipe.id) }}" class="btn btn-outline">Edit</a>
+      <form method="POST" action="{{ url_for('recipes.delete', recipe_id=recipe.id) }}" style="display:inline"
+            onsubmit="return confirm('Delete this recipe?')">
+        <input type="hidden" name="csrf_token" value="{{ generate_csrf() }}">
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="recipe-body">
+    <section>
+      <h2>Ingredients</h2>
+      <ul>
+        {% for item in recipe.ingredients_list %}
+          <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Instructions</h2>
+      <ol>
+        {% for step in recipe.instructions_list %}
+          <li>{{ step }}</li>
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+
+</article>
+
+<p><a href="{{ url_for('recipes.browse') }}">&larr; Back to browse</a></p>
+{% endblock %}

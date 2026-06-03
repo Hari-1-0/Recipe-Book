@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <h1>Create an account</h1>
+  <form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div class="field">
+      {{ form.username.label }} {{ form.username() }}
+      {% for e in form.username.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.password.label }} {{ form.password() }}
+      {% for e in form.password.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.password2.label }} {{ form.password2() }}
+      {% for e in form.password2.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+
+    {{ form.submit(class="btn") }}
+  </form>
+  <p>Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+</div>
+{% endblock %}
